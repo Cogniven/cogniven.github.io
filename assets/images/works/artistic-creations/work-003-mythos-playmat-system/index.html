@@ -104,11 +104,47 @@
         border-radius: 16px;
         padding: 18px;
       }
+
+      .faction-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .faction-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--bg-soft);
+        overflow: hidden;
+      }
+      .faction-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid var(--line);
+        background: #05070c;
+      }
+      .faction-card-body {
+        padding: 18px 20px 20px;
+      }
+      .faction-card h3 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        line-height: 1.4;
+      }
+      .faction-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
       @media (max-width: 900px) {
         .spec-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .slot-grid {
+          grid-template-columns: 1fr;
+        }
+        .faction-grid {
           grid-template-columns: 1fr;
         }
       }
@@ -381,6 +417,105 @@
           </p>
         </div>
       </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-note" id="faction-note">Individual Playmats</p>
+              <h2 id="faction-title">Investigator faction playmats</h2>
+            </div>
+            <p class="section-side-text" id="faction-side-text">
+              Six individual layouts share the same slot system while giving
+              each faction its own visual identity.
+            </p>
+          </div>
+          <div class="statement-block">
+            <p id="faction-intro">
+              Following the integrated playmat, the system was expanded into six
+              compact personal playmats for Guardian, Seeker, Rogue, Survivor,
+              Mystic, and Neutral investigators. The functional card positions
+              remain consistent across the set, while the background, ornament,
+              and faction emblem are adapted to each identity.
+            </p>
+          </div>
+          <div class="faction-grid">
+            <article class="faction-card">
+              <img src="Guardian.jpg" alt="Guardian individual playmat" />
+              <div class="faction-card-body">
+                <h3 id="faction-guardian-title">Guardian</h3>
+                <p id="faction-guardian-text">Guardian individual playmat.</p>
+              </div>
+            </article>
+            <article class="faction-card">
+              <img src="Seeker.jpg" alt="Seeker individual playmat" />
+              <div class="faction-card-body">
+                <h3 id="faction-seeker-title">Seeker</h3>
+                <p id="faction-seeker-text">Seeker individual playmat.</p>
+              </div>
+            </article>
+            <article class="faction-card">
+              <img src="Rogue.jpg" alt="Rogue individual playmat" />
+              <div class="faction-card-body">
+                <h3 id="faction-rogue-title">Rogue</h3>
+                <p id="faction-rogue-text">Rogue individual playmat.</p>
+              </div>
+            </article>
+            <article class="faction-card">
+              <img src="Survivor.jpg" alt="Survivor individual playmat" />
+              <div class="faction-card-body">
+                <h3 id="faction-survivor-title">Survivor</h3>
+                <p id="faction-survivor-text">Survivor individual playmat.</p>
+              </div>
+            </article>
+            <article class="faction-card">
+              <img src="Mystic.jpg" alt="Mystic individual playmat" />
+              <div class="faction-card-body">
+                <h3 id="faction-mystic-title">Mystic</h3>
+                <p id="faction-mystic-text">Mystic individual playmat.</p>
+              </div>
+            </article>
+            <article class="faction-card">
+              <img src="Neutral.jpg" alt="Neutral individual playmat" />
+              <div class="faction-card-body">
+                <h3 id="faction-neutral-title">Neutral</h3>
+                <p id="faction-neutral-text">Neutral individual playmat.</p>
+              </div>
+            </article>
+          </div>
+          <div class="spec-grid" style="margin-top: 18px">
+            <div class="spec-card">
+              <p class="spec-label" id="individual-print-label">
+                Suggested print
+              </p>
+              <p class="spec-value" id="individual-print-value">63 × 36 cm</p>
+            </div>
+            <div class="spec-card">
+              <p class="spec-label" id="individual-card-label">Card basis</p>
+              <p class="spec-value" id="individual-card-value">
+                90 mm × 65 mm cards
+              </p>
+            </div>
+            <div class="spec-card">
+              <p class="spec-label" id="individual-layout-label">Layout</p>
+              <p class="spec-value" id="individual-layout-value">
+                Single-investigator playmat
+              </p>
+            </div>
+            <div class="spec-card">
+              <p class="spec-label" id="individual-set-label">Set</p>
+              <p class="spec-value" id="individual-set-value">
+                6 faction variants
+              </p>
+            </div>
+          </div>
+          <p class="print-note" id="individual-print-note">
+            Recommended print size is 63 × 36 cm. The card slots use the same 90
+            mm × 65 mm card basis as the integrated playmat, so the individual
+            versions remain compatible with the same sleeved cards.
+          </p>
+        </div>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="container footer-inner">
@@ -510,6 +645,41 @@
           setText(
             "print-note-text",
             "当前布局按 90 mm × 65 mm 卡牌设计。如果改变打印尺寸，卡位会随整体比例同步缩放。例如改为 120 cm 宽打印，缩放比例为 120 / 132 = 0.909，原本 90 mm 的卡位会变为约 81.8 mm。按 150 × 90 cm 打印时，卡位尺寸最接近设计预期。",
+          );
+
+          setText("faction-note", "单独牌垫");
+          setText("faction-title", "六种调查员职介牌垫");
+          setText(
+            "faction-side-text",
+            "六张单独牌垫沿用同一套卡位系统，同时为不同职介建立各自的视觉主题。",
+          );
+          setText(
+            "faction-intro",
+            "在综合牌垫之后，这套系统继续扩展为六张紧凑的个人牌垫，分别对应守卫者、探求者、流浪者、求生者、潜修者与中立调查员。六张牌垫保持一致的功能卡位，并针对不同职介调整背景、装饰和职介标识。",
+          );
+          setText("faction-guardian-title", "守卫者 / Guardian");
+          setText("faction-guardian-text", "守卫者单独牌垫。");
+          setText("faction-seeker-title", "探求者 / Seeker");
+          setText("faction-seeker-text", "探求者单独牌垫。");
+          setText("faction-rogue-title", "流浪者 / Rogue");
+          setText("faction-rogue-text", "流浪者单独牌垫。");
+          setText("faction-survivor-title", "求生者 / Survivor");
+          setText("faction-survivor-text", "求生者单独牌垫。");
+          setText("faction-mystic-title", "潜修者 / Mystic");
+          setText("faction-mystic-text", "潜修者单独牌垫。");
+          setText("faction-neutral-title", "中立 / Neutral");
+          setText("faction-neutral-text", "中立调查员单独牌垫。");
+          setText("individual-print-label", "建议打印");
+          setText("individual-print-value", "63 × 36 cm");
+          setText("individual-card-label", "卡牌基准");
+          setText("individual-card-value", "90 mm × 65 mm 卡牌");
+          setText("individual-layout-label", "布局");
+          setText("individual-layout-value", "单调查员个人牌垫");
+          setText("individual-set-label", "套装");
+          setText("individual-set-value", "6 种职介版本");
+          setText(
+            "individual-print-note",
+            "建议打印尺寸为 63 × 36 cm。卡位继续采用与综合牌垫相同的 90 mm × 65 mm 卡牌基准，因此可以直接适配同规格的牌套后卡牌。",
           );
         } else {
           document.documentElement.lang = "en";
