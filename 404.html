@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found - Alterven</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <style>
+      .not-found {
+        min-height: calc(100vh - 160px);
+        display: flex;
+        align-items: center;
+        padding: 96px 0;
+      }
+
+      .not-found-inner {
+        max-width: 760px;
+      }
+
+      .error-code {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 13px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .not-found h1 {
+        margin: 0;
+        font-size: clamp(42px, 8vw, 86px);
+        line-height: 1.04;
+        letter-spacing: -0.05em;
+      }
+
+      .not-found-text {
+        margin: 26px 0 0;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.9;
+      }
+
+      .not-found-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .not-found-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 11px 18px;
+        color: var(--text);
+        text-decoration: none;
+        background: var(--bg-soft);
+        transition:
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .not-found-link:hover {
+        border-color: rgba(255, 255, 255, 0.34);
+        background: rgba(255, 255, 255, 0.045);
+        transform: translateY(-1px);
+      }
+
+      .not-found-path {
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+        word-break: break-all;
+      }
+
+      @media (max-width: 760px) {
+        .not-found {
+          padding: 72px 0;
+        }
+
+        .not-found-text {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a href="/index.html" class="logo" id="logo-text" style="margin-right: auto">
+          Alterven
+        </a>
+
+        <div style="display: flex; align-items: center; gap: 24px">
+          <div
+            class="nav-links"
+            id="nav-links"
+            style="display: flex; gap: 24px"
+          >
+            <a href="/works.html">Works</a>
+            <a href="/writing.html">Writing</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/about.html">About</a>
+            <a href="/archive.html">Archive</a>
+          </div>
+
+          <div class="lang-switcher">
+            <button id="lang-en" class="lang-btn" style="margin-right: 4px">
+              EN
+            </button>
+            <button id="lang-zh" class="lang-btn">中文</button>
+          </div>
+
+          <button
+            class="hamburger"
+            id="hamburger-btn"
+            aria-label="Toggle navigation"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="not-found">
+        <div class="container">
+          <div class="not-found-inner">
+            <p class="error-code" id="error-code">404 · Page not found</p>
+            <h1 id="error-title">This page does not exist.</h1>
+            <p class="not-found-text" id="error-text">
+              The address may be incorrect, or the page may have been moved.
+              You can return to the homepage or continue browsing the main
+              sections of this site.
+            </p>
+
+            <div class="not-found-actions">
+              <a class="not-found-link" id="home-link" href="/index.html">
+                Back to homepage
+              </a>
+              <a class="not-found-link" id="works-link" href="/works.html">
+                View works
+              </a>
+              <a class="not-found-link" id="projects-link" href="/projects.html">
+                View projects
+              </a>
+            </div>
+
+            <p class="not-found-path" id="current-path"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© 2026 Alterven. All rights reserved.</p>
+        <p>
+          The works presented on this site are original and protected by
+          copyright.<br />
+          Unauthorized reproduction, distribution, or commercial use is
+          prohibited.
+        </p>
+      </div>
+    </footer>
+
+    <script src="/js/i18n.js"></script>
+    <script src="/js/nav.js"></script>
+    <script>
+      let lang = localStorage.getItem("lang") || "en";
+
+      function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function renderLang() {
+        if (window.buildNav) {
+          window.buildNav(lang);
+        }
+
+        if (typeof i18n !== "undefined" && i18n[lang]) {
+          setText("logo-text", i18n[lang].logo || "Alterven");
+
+          const footerFirst = document.querySelector(
+            ".footer-inner p:first-child",
+          );
+          const footerSecond = document.querySelector(
+            ".footer-inner p:last-child",
+          );
+
+          if (footerFirst && i18n[lang].copyright) {
+            footerFirst.textContent = i18n[lang].copyright;
+          }
+
+          if (footerSecond && i18n[lang].copyright2) {
+            footerSecond.innerHTML = i18n[lang].copyright2;
+          }
+        }
+
+        document
+          .getElementById("lang-en")
+          .classList.toggle("active", lang === "en");
+        document
+          .getElementById("lang-zh")
+          .classList.toggle("active", lang === "zh");
+
+        const currentPath = window.location.pathname;
+
+        if (lang === "zh") {
+          document.documentElement.lang = "zh-CN";
+          document.title = "页面不存在 - Alterven";
+
+          setText("error-code", "404 · 页面不存在");
+          setText("error-title", "这个页面不存在。");
+          setText(
+            "error-text",
+            "地址可能输入有误，或者页面已经移动。你可以返回主页，或继续浏览本站的主要栏目。",
+          );
+          setText("home-link", "返回主页");
+          setText("works-link", "查看作品");
+          setText("projects-link", "查看项目");
+          setText("current-path", "当前路径：" + currentPath);
+        } else {
+          document.documentElement.lang = "en";
+          document.title = "Page Not Found - Alterven";
+
+          setText("error-code", "404 · Page not found");
+          setText("error-title", "This page does not exist.");
+          setText(
+            "error-text",
+            "The address may be incorrect, or the page may have been moved. You can return to the homepage or continue browsing the main sections of this site.",
+          );
+          setText("home-link", "Back to homepage");
+          setText("works-link", "View works");
+          setText("projects-link", "View projects");
+          setText("current-path", "Current path: " + currentPath);
+        }
+      }
+
+      function setLang(newLang) {
+        lang = newLang;
+        localStorage.setItem("lang", lang);
+        renderLang();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("lang-en").onclick = () => setLang("en");
+        document.getElementById("lang-zh").onclick = () => setLang("zh");
+        renderLang();
+      });
+    </script>
+  </body>
+</html>
